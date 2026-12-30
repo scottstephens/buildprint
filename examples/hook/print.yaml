@@ -1,0 +1,18 @@
+nozzle: [0.4, 0.6]
+material: [PETG, PLA]
+
+objects:
+  hook:
+    source: hook.scad            # the tags in it turn supports on
+    settings:
+      - wall_loops: {min: 4}     # the post takes a sideways pull
+        sparse_infill_density: 30%
+      - when: {nozzle: 0.6}
+        wall_loops: 3
+
+layouts:
+  - bed: [180, 180]
+    print_sequence: by layer     # they are too close together to print one by one
+    place:
+      - {object: hook, at: [-25, 0]}
+      - {object: hook, at: [25, 0], rotate: 30}

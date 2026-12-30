@@ -1,0 +1,9 @@
+nozzle: 0.4
+materials:
+  body: [PETG, PLA]
+  label: {type: [PETG, PLA], color: white}
+
+objects:
+  sign:
+    source: sign.scad
+    settings: {wall_loops: 3}

@@ -1,0 +1,21 @@
+# A hook and a sign, each on its own plate.
+nozzle: 0.4
+materials:
+  body: [PETG, PLA]
+  label: [PETG, PLA]
+
+include:
+  - ../sign
+  - {from: ../hook, material: body}
+
+objects:
+  hook:
+    settings: {brim_type: outer_only}   # on top of what ../hook says
+
+layouts:
+  - bed: [180, 180]
+    plates:
+      - name: hooks
+        place: [{object: hook, at: [0, 20]}]
+      - name: sign
+        place: [{object: sign, at: [0, 0], rotate: 90}]
