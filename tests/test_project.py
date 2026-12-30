@@ -23,6 +23,12 @@ def test_stl_binary_and_text(tmp_path):
         read_stl(tmp_path / "bad.stl")
 
 
+def test_the_tag_library_is_the_one_in_the_examples():
+    text = scad.LIBRARY.read_text()
+    for name in ("hook", "sign"):
+        assert (scad.LIBRARY.parents[1] / "examples" / name / "buildprint.scad").read_text() == text
+
+
 def test_scad_literals():
     assert scad.literal(["a\"b", 1, 2.5, True]) == '["a\\"b", 1, 2.5, true]'
 

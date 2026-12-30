@@ -16,6 +16,9 @@ dev = ["pytest>=8"]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.wheel.force-include]
+"scad" = "buildprint/scad"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["orca: needs OrcaSlicer, an OpenSCAD-compatible program and a user config on this machine"]

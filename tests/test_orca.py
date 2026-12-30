@@ -90,7 +90,7 @@ def results(tmp_path_factory):
     material = next(iter(printer.processes))
     mine = settings.default_filament(material)
     # the same filament under another name, to have a second one that prints at the same temperature
-    settings = replace(settings, filaments={**settings.filaments, "other": replace(mine, name="other", color="#123456")})
+    settings = replace(settings, filaments={**settings.filaments, "other": replace(mine, name="other", color="#123456")}, default_filaments={**settings.default_filaments, material: mine.name})
     able = replace(settings, printers={**settings.printers, printer.name: replace(printer, multi_filament=True)})
     root = tmp_path_factory.mktemp("prints")
     nozzle = "0.4"

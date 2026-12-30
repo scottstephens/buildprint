@@ -13,7 +13,9 @@ from typing import Any
 from .errors import BuildError, suggest
 from .mesh import Mesh, read_stl
 
-LIBRARY = Path(__file__).with_name("buildprint.scad")
+_HERE = Path(__file__).parent
+# in the package once it's installed (see pyproject.toml), otherwise in the repository
+LIBRARY = next((p for p in (_HERE / "scad/buildprint.scad", _HERE.parents[1] / "scad/buildprint.scad") if p.is_file()), _HERE / "scad/buildprint.scad")
 _EMPTY = "top level object is empty"
 # With these, OpenSCAD goes on, and leaves out part of the design
 _INCOMPLETE = re.compile(r"Can't (?:find|open)|unknown (?:module|function)", re.I)

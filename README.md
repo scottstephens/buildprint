@@ -154,7 +154,13 @@ support_enforcer() rim_pads();    // a marker, never printed: supports only insi
 support_blocker() slot();         // a marker, never printed: no supports inside this shape
 ```
 
-`buildprint --write-scad` gives you `buildprint.scad`. Keep it next to the design, so that the design opens without buildprint. There can be any number of tags, also in files that the design uses, but not inside `hull()` or the like.
+`buildprint --write-scad` gives you `buildprint.scad`. Keep it next to the design, so that the design opens without buildprint. In a project with NeoSCAD's `scad.toml`, it can be a dependency instead, loaded with `use <buildprint/buildprint.scad>`:
+
+```
+neoscad add buildprint --git https://github.com/scottstephens/buildprint --rev COMMIT --include-root scad
+```
+
+There can be any number of tags, also in files that the design uses, but not inside `hull()` or the like.
 
 `supported()` and `support_enforcer()` turn supports on for the object, and limit them to what is tagged. `settings` can still turn them off. OrcaSlicer makes the actual supports. A marker has to overlap the surface, so let it straddle it by half a millimeter or so.
 
